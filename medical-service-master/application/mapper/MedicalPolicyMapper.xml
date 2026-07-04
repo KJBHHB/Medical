@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="system.persistence.mybatis.mapper.IMedicalPolicyMapper">
+
+    <!-- 新增 -->
+    <insert id="insert" parameterType="system.domain.MedicalPolicy">
+        <selectKey keyProperty="id" resultType="java.lang.Long" order="BEFORE">
+            SELECT IFNULL(MAX(ID), 0) + 1 FROM T_MEDICAL_POLICY
+        </selectKey>
+        INSERT INTO T_MEDICAL_POLICY (ID, CITY_NUMBER, MESSAGE, TITLE, CREATE_TIME, UPDATE_TIME)
+        VALUES (#{id}, #{cityNumber}, #{message}, #{title}, #{createTime}, #{updateTime})
+    </insert>
+
+    <!-- 更新 -->
+    <update id="updateById" parameterType="system.domain.MedicalPolicy">
+        UPDATE T_MEDICAL_POLICY
+        SET CITY_NUMBER = #{et.cityNumber},
+            MESSAGE     = #{et.message},
+            TITLE       = #{et.title},
+            UPDATE_TIME = #{et.updateTime}
+        WHERE ID = #{et.id}
+    </update>
+
+    <!-- 单条查询 -->
+    <select id="selectById" parameterType="Long" resultType="system.domain.MedicalPolicy">
+        SELECT CITY_NUMBER,
+               ID,
+               MESSAGE,
+               TITLE,
+               CREATE_TIME,
+               UPDATE_TIME
+        FROM T_MEDICAL_POLICY
+        WHERE ID = #{id}
+    </select>
+
+    <!-- 全部查询 -->
+    <select id="selectList" resultType="system.domain.MedicalPolicy">
+        SELECT CITY_NUMBER,
+               ID,
+               MESSAGE,
+               TITLE,
+               CREATE_TIME,
+               UPDATE_TIME
+        FROM T_MEDICAL_POLICY
+        ORDER BY ID DESC
+    </select>
+
+    <!-- 根据查询条件查询 -->
+    <select id="findMedicalPolicyByQuery" parameterType="system.domain.query.MedicalPolicyQuery"
+            resultType="system.domain.MedicalPolicy">
+        SELECT CITY_NUMBER,
+        ID,
+        MESSAGE,
+        TITLE,
+        CREATE_TIME,
+        UPDATE_TIME
+        FROM T_MEDICAL_POLICY
+        <where>
+            <if test="query.cityNumber != null and query.cityNumber != ''">
+                AND CITY_NUMBER = #{query.cityNumber}
+            </if>
+            <if test="query.keyword != null and query.keyword != ''">
+                AND (TITLE LIKE CONCAT('%', #{query.keyword}, '%')
+                OR MESSAGE LIKE CONCAT('%', #{query.keyword}, '%'))
+            </if>
+        </where>
+        ORDER BY ID DESC
+        <if test="query.pageSize > 0">
+            LIMIT #{query.pageSize} OFFSET #{query.offset}
+        </if>
+    </select>
+
+    <!-- 统计数量 -->
+    <select id="countMedicalPolicyByQuery" parameterType="system.domain.query.MedicalPolicyQuery" resultType="int">
+        SELECT COUNT(1)
+        FROM T_MEDICAL_POLICY
+        <where>
+            <if test="query.cityNumber != null and query.cityNumber != ''">
+                AND CITY_NUMBER = #{query.cityNumber}
+            </if>
+            <if test="query.keyword != null and query.keyword != ''">
+                AND (TITLE LIKE CONCAT('%', #{query.keyword}, '%')
+                OR MESSAGE LIKE CONCAT('%', #{query.keyword}, '%'))
+            </if>
+        </where>
+    </select>
+
+    <!-- 标题重名校验 -->
+    <select id="countPolicyName" parameterType="java.util.Map" resultType="int">
+        SELECT COUNT(1)
+        FROM T_MEDICAL_POLICY
+        WHERE TITLE = #{policyName}
+        <if test="policyId != null">
+            AND ID != #{policyId}
+        </if>
+    </select>
+
+    <!-- 批量删除 -->
+    <delete id="deleteMedicalPolicy" parameterType="Long[]">
+        DELETE FROM T_MEDICAL_POLICY
+        WHERE ID IN
+        <foreach collection="policyIds" item="policyId" open="(" separator="," close=")">
+            #{policyId}
+        </foreach>
+    </delete>
+
+    <!-- 根据城市编号删除 -->
+    <delete id="deleteMedicalPolicyByCityNumber">
+        DELETE FROM T_MEDICAL_POLICY
+        WHERE CITY_NUMBER = #{cityNumber}
+    </delete>
+</mapper>

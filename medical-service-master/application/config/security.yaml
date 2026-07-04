@@ -1,0 +1,18 @@
+medical:
+  security:
+    jwt-support: true
+    expires-second: 3600
+    no-auth-urls:
+      - /
+      - /swagger-ui/index.html
+      - /swagger-ui.html
+      - /swagger-ui/**
+      - /webjars/**
+      - /v3/api-docs/**
+      - /v3/api-docs
+  system:
+    user:
+      username: admin
+      password: admin
+      full-name: 系统管理员
+      utype: 1

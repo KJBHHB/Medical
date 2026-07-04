@@ -1,0 +1,1 @@
+慧医数字医疗应用系统 ${application.version} spring-boot version is ${spring-boot.version}

@@ -1,0 +1,23 @@
+application:
+  version: v1.0
+server:
+  port: 8080
+spring:
+  application:
+    name: medical
+  banner:
+    location: banner.txt
+  config:
+    import: classpath:config/medical.yaml,classpath:config/springdoc.yaml,classpath:config/datasource.yaml,classpath:config/log.yaml,classpath:config/actuator.yaml,classpath:config/freemarker.yaml,classpath:config/redis.yaml,classpath:config/security.yaml,classpath:config/mybatis.yaml
+  messages:
+    basename: messages
+  web:
+    locale-resolver: accept_header
+  jackson:
+    default-property-inclusion: non_null
+    date-format: yyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+  threads:
+    virtual:
+      enabled: false
+debug: false

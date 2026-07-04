@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="system.persistence.mybatis.mapper.IPermissionMapper">
+    
+    <!-- 根据角色名称查询权限列表 -->
+    <select id="findPermissionsByRoleName" resultType="system.domain.Permission">
+        SELECT p.* 
+        FROM T_PERMISSION p
+        JOIN T_ROLE_PERMISSION rp ON p.PER_ID = rp.RP_PER_ID
+        WHERE rp.RP_ROLE_NAME = #{roleName}
+        ORDER BY p.PER_LEVEL ASC
+    </select>
+    
+</mapper>

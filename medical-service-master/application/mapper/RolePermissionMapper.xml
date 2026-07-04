@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="system.persistence.mybatis.mapper.IRolePermissionMapper">
+    
+    <!-- 查询当前最大的RP_ID值 -->
+    <select id="getMaxRpId" resultType="java.lang.Integer">
+        SELECT IFNULL(MAX(RP_ID), 0) FROM T_ROLE_PERMISSION
+    </select>
+    
+    <!-- 根据角色名称查询角色权限关系列表 -->
+    <select id="findByRoleName" resultType="system.domain.RolePermission">
+        SELECT * FROM T_ROLE_PERMISSION
+        WHERE RP_ROLE_NAME = #{roleName}
+    </select>
+    
+    <!-- 根据权限ID删除角色权限关系 -->
+    <delete id="deleteByPermissionId">
+        DELETE FROM T_ROLE_PERMISSION WHERE RP_PER_ID = #{permissionId, jdbcType=INTEGER}
+    </delete>
+    
+    <!-- 根据角色名称删除角色权限关系 -->
+    <delete id="deleteByRoleName">
+        DELETE FROM T_ROLE_PERMISSION
+        WHERE RP_ROLE_NAME = #{roleName}
+    </delete>
+    
+    <!-- 自定义插入语句，手动生成主键 -->
+    <insert id="insert" parameterType="system.domain.RolePermission">
+        <selectKey resultType="java.lang.Integer" keyProperty="rpId" order="BEFORE">
+            SELECT IFNULL(MAX(RP_ID), 0) + 1 FROM T_ROLE_PERMISSION
+        </selectKey>
+        INSERT INTO T_ROLE_PERMISSION (RP_ID, RP_PER_ID, RP_ROLE_NAME)
+        VALUES (#{rpId}, #{rpPerId}, #{rpRoleName})
+    </insert>
+    
+</mapper>

@@ -1,0 +1,9 @@
+medical:
+  system:
+    service:
+      type: normal
+      userTask:
+        cron: '*/10 * * * * *'
+    persistence:
+      # mybatis/jpa
+      type: mybatis
